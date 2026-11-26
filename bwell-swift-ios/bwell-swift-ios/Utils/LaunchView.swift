@@ -28,13 +28,11 @@ struct LaunchView: View {
                         .scaledToFit()
                         .frame(width: 150)
                         .padding(.bottom, 40)
+                }.task {
+                    await viewModel.checkSession()
                 }
             } else {
                 RootView(container: container)
-            }
-        }.onAppear {
-            Task {
-                await viewModel.checkSession()
             }
         }
     }
@@ -47,24 +45,30 @@ final class LaunchViewModel: ObservableObject {
 
     @Published var isCheckingSession: Bool = true
 
-
     init(session: SessionRepository, apiKeyStore: APIKeyStore) {
         self.session = session
         self.apiKeyStore = apiKeyStore
     }
 
     func checkSession() async {
-        guard let apiKey = apiKeyStore.getAPIKey() else {
+        Log.sdk.info("Launch: checking")
+
+        defer {
+            Log.sdk.info("Launch: done")
             isCheckingSession = false
+        }
+
+        guard let apiKey = apiKeyStore.getAPIKey() else {
+            Log.sdk.info("Launch: no key")
             return
         }
 
         do {
             try await session.start(apiKey: apiKey)
+            Log.sdk.info("Launch: started")
             await session.restoreSession()
         } catch {
             Log.sdk.error("Launch: SDK start failed: \(error.localizedDescription)")
         }
-        isCheckingSession = false
     }
 }

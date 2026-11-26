@@ -22,13 +22,17 @@ struct HealthGroupsView: View {
 
     var body: some View {
         ZStack {
-            if viewModel.isLoading && viewModel.value.isEmpty {
-                ProgressView("Loading data...")
-            } else if let message = viewModel.errorMessage, viewModel.value.isEmpty {
-                Text(message)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding()
+            Color.canvas
+                .ignoresSafeArea()
+
+            if let message = viewModel.errorMessage, viewModel.value.isEmpty {
+
+                HealthGroupsErrorView(errorMessage: message)
+
+            } else if viewModel.isLoading && viewModel.value.isEmpty {
+
+                SkeletonHealthGroupsView()
+
             } else {
                 List(viewModel.value) { group in
                     NavigationLink(value: AppRoute.healthRecords(category: category, group: group)) {
@@ -50,7 +54,61 @@ struct HealthGroupsView: View {
     }
 }
 
+// MARK: Sekeleton View
+private struct SkeletonHealthGroupsView: View {
+    var body: some View {
+        List {
+            SkeletonListItemView(hasDescription: true,
+                                 titleFrame: (width: 120, height: 18),
+                                 descriptionFrame: (width: 70, height: 13))
+
+            SkeletonListItemView(hasDescription: true,
+                                 titleFrame: (width: 120, height: 18),
+                                 descriptionFrame: (width: 70, height: 13))
+        }
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .background(.canvas)
+    }
+}
+
+// MARK: Error View
+private struct HealthGroupsErrorView: View {
+    @State private var phase: CGFloat = -1.0
+
+    var errorMessage: String
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "waveform.path.ecg")
+                .font(.system(size: 60))
+                .foregroundStyle(.alert)
+                .overlay {
+                    GeometryReader { geo in
+                        LinearGradient(
+                            colors: [.clear, .white.opacity(0.8), .clear],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                        .frame(width: geo.size.width * 0.4)
+                        .offset(x: phase * geo.size.width)
+                    }
+                    .mask(Image(systemName: "waveform.path.ecg").font(.system(size: 60)))
+                }
+                .onAppear {
+                    withAnimation(.linear(duration: 1.5).repeatForever(autoreverses: false)) {
+                        phase = 1.2
+                    }
+                }
+
+            Text(errorMessage)
+                .foregroundStyle(.muted)
+                .multilineTextAlignment(.center)
+        }
+    }
+}
+
 #Preview {
-    HealthGroupsView(category: .allergyIntolerance,
-                     viewModel: AppContainer.preview.makeHealthGroupsViewModel(for: .allergyIntolerance))
+    HealthGroupsView(category: .carePlan,
+                     viewModel: AppContainer.preview.makeHealthGroupsViewModel(for: .carePlan))
 }

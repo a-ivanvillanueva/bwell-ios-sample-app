@@ -34,6 +34,8 @@ final class LoadableViewModel<Value>: ObservableObject {
         isLoading = true
         errorMessage = nil
 
+        try? await Task.sleep(for: .milliseconds(500)) // Intentional dealy to simulate data retrival
+
         defer { isLoading = false }
 
         do {

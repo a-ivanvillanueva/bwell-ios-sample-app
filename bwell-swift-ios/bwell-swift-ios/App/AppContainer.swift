@@ -41,16 +41,12 @@ final class AppContainer {
         AuthenticationViewModel(session: session, apiKeyStore: apiKeyStore)
     }
 
-    func makeSideMenuViewModel() -> SideMenuViewModel {
-        SideMenuViewModel(session: session)
-    }
-
     func makeHomeViewModel() -> HomeViewModel {
         HomeViewModel(session: session, userRepository: userRepository)
     }
 
     func makeProfileViewModel() -> ProfileViewModel {
-        ProfileViewModel(userRepository: userRepository)
+        ProfileViewModel(sessionRepository: session, userRepository: userRepository)
     }
 
     func makeManageConnectionsViewModel() -> ManageConnectionsViewModel {

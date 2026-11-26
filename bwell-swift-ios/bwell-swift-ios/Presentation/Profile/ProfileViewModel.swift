@@ -9,7 +9,9 @@ import Foundation
 
 @MainActor
 final class ProfileViewModel: ObservableObject {
+    // private let session: SessionRepository
     private let userRepository: UserRepository
+    private let sessionRepository: SessionRepository
 
     @Published var errorMessage: String?
     @Published var isLoading: Bool = false
@@ -35,8 +37,9 @@ final class ProfileViewModel: ObservableObject {
     @Published var homePhone: String = ""
     @Published var mobilePhone: String = ""
 
-    init(userRepository: UserRepository) {
+    init(sessionRepository: SessionRepository, userRepository: UserRepository) {
         self.userRepository = userRepository
+        self.sessionRepository = sessionRepository
     }
 
     func getUserProfile() async {
@@ -62,6 +65,10 @@ final class ProfileViewModel: ObservableObject {
             Log.profile.error("Failed updating profile: \(error.localizedDescription)")
             errorMessage = userMessage(for: error, whileTrying: "save your profile")
         }
+    }
+
+    func signOut() {
+        sessionRepository.signOut()
     }
 
     private func apply(_ profile: UserProfile) {

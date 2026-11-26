@@ -31,6 +31,8 @@ struct RootView: View {
         }
         .environmentObject(router)
         .onReceive(container.session.authStatePublisher) { newState in
+            guard newState != authState else { return }
+
             if newState == .signedOut {
                 router.reset()
             }

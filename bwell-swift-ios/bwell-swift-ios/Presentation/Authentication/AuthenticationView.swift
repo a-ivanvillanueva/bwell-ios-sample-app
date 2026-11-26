@@ -89,11 +89,11 @@ struct AuthenticationView: View {
             }
 
             Group {
-                emailAndPassword
-                /*if authWithToken {
+                if authWithToken {
                     emailAndPassword
 
-                    if let emailError = viewModel.emailErrorMessage, let passwordError = viewModel.passwordErrorMessage {
+                    if let emailError = viewModel.emailErrorMessage,
+                       let passwordError = viewModel.passwordErrorMessage {
                         ErrorMessageView("\(emailError) \(passwordError)")
                     }
                 } else {
@@ -102,14 +102,16 @@ struct AuthenticationView: View {
                     if let errorMessage = viewModel.errorMessage {
                         ErrorMessageView(errorMessage)
                     }
-                }*/
+                }
             }
+            .padding(.vertical, 8)
             .background(.white)
             .clipShape(RoundedRectangle(cornerRadius: 16))
 
             BWellButton(title: .Authentication.signIn,
                         textColor: .white, buttonColor: .action, isLoading: viewModel.isLoading) {
                 authWithToken ? viewModel.loginWithOAuthToken() : viewModel.loginWithEmailAndPassword()
+                router.navigate(to: .home)
             }
                         .padding(.top, 10)
                         .opacity(signInButtonBehaviour() ? 0.5 : 1.0)
@@ -145,6 +147,7 @@ struct AuthenticationView: View {
                     TextField("",
                               text: $viewModel.email,
                               prompt: Text("name@example.com"))
+                    .keyboardType(.emailAddress)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
@@ -308,5 +311,4 @@ extension AuthenticationView {
 #Preview {
     AuthenticationView(viewModel: AppContainer.preview.makeAuthenticationViewModel())
         .environmentObject(NavigationRouter())
-        .environmentObject(AppContainer.preview.makeAuthenticationViewModel())
 }

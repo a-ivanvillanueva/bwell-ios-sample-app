@@ -66,14 +66,21 @@ final class NavigationRouter: ObservableObject {
     }
 
     // Cross-tab: Home's card opens the Add connection sheet on the Connections tab.
-        func openAddConnection() {
-            selectedTab = .connections
-            sheet = .addConnection
-        }
+    func openAddConnection() {
+        selectedTab = .connections
+        sheet = .addConnection
+    }
 
     // Resets the navigation to the default view (Home)
     func reset() {
-        selectedTab = .home
-        paths = [:]
+        if selectedTab != .home {
+            selectedTab = .home
+        }
+        if !paths.isEmpty {
+            paths = [:]
+        }
+        if sheet  != nil {
+            sheet = nil
+        }
     }
 }

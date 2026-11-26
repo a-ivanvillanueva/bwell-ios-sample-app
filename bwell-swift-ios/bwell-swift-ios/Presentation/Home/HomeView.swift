@@ -20,10 +20,16 @@ struct HomeView: View {
                 .ignoresSafeArea()
             VStack(alignment: .leading) {
                 Group {
-                    Text(.Home.welcomeUser(viewModel.firstName))
-                        .font(.title)
-                        .fontWeight(.semibold)
-                        .padding(.bottom, 8)
+                    if viewModel.isLoading {
+                        SkeletonView()
+                            .frame(width: 200, height: 28)
+                            .padding(.bottom, 8)
+                    } else {
+                        Text(.Home.welcomeUser(viewModel.firstName))
+                            .font(.title)
+                            .fontWeight(.semibold)
+                            .padding(.bottom, 8)
+                    }
 
                     BannerView(title: .Home.bannerTitle,
                                description: .Home.bannerDescription,

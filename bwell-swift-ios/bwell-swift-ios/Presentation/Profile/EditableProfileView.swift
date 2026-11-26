@@ -39,26 +39,30 @@ struct EditableProfileView: View {
     var body: some View {
         List {
             Section("Personal") {
-                EditProfileTextFieldView(fieldTitle: "First name", text: $givenName)
-                EditProfileTextFieldView(fieldTitle: "Last name", text: $familyName)
+                EditProfileTextFieldView(fieldTitle: .Profile.firstName, text: $givenName)
+                EditProfileTextFieldView(fieldTitle: .Profile.lastName, text: $familyName)
                 genderPickerView
                 birthDateView
-                EditProfileTextFieldView(fieldTitle: "Language", text: $language)
+                EditProfileTextFieldView(fieldTitle: .Profile.language, text: $language)
             }
 
             Section("Contact") {
-                EditProfileTextFieldView(fieldTitle: "Email", text: $email)
-                EditProfileTextFieldView(fieldTitle: "Work phone", text: $workPhone)
-                EditProfileTextFieldView(fieldTitle: "Home name", text: $homePhone)
-                EditProfileTextFieldView(fieldTitle: "Mobile name", text: $mobilePhone)
+                EditProfileTextFieldView(fieldTitle: .Profile.email, text: $email)
+                    .keyboardType(.emailAddress)
+                EditProfileTextFieldView(fieldTitle: .Profile.work, text: $workPhone)
+                    .keyboardType(.phonePad)
+                EditProfileTextFieldView(fieldTitle: .Profile.home, text: $homePhone)
+                    .keyboardType(.phonePad)
+                EditProfileTextFieldView(fieldTitle: .Profile.mobile, text: $mobilePhone)
+                    .keyboardType(.phonePad)
             }
 
             Section("Address") {
-                EditProfileTextFieldView(fieldTitle: "Address Line 1", text: $addressLineOne)
-                EditProfileTextFieldView(fieldTitle: "Address Line 2", text: $addressLineTwo)
-                EditProfileTextFieldView(fieldTitle: "City", text: $city)
-                EditProfileTextFieldView(fieldTitle: "Province or State", text: $state)
-                EditProfileTextFieldView(fieldTitle: "Postal Code", text: $postalCode)
+                EditProfileTextFieldView(fieldTitle: .Profile.addressLineOne, text: $addressLineOne)
+                EditProfileTextFieldView(fieldTitle: .Profile.addressLineTwo, text: $addressLineTwo)
+                EditProfileTextFieldView(fieldTitle: .Profile.city, text: $city)
+                EditProfileTextFieldView(fieldTitle: .Profile.provinceState, text: $state)
+                EditProfileTextFieldView(fieldTitle: .Profile.postalCode, text: $postalCode)
             }
         }
         .scrollContentBackground(.hidden)
@@ -68,7 +72,7 @@ struct EditableProfileView: View {
     @ViewBuilder
     var birthDateView: some View {
         HStack(alignment: .center) {
-            Text("Birthdate")
+            Text(.Profile.birthdate)
                 .foregroundStyle(.muted)
                 .font(.system(size: 13))
 
@@ -87,7 +91,7 @@ struct EditableProfileView: View {
     @ViewBuilder
     var genderPickerView: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text("Gender")
+            Text(.Profile.gender)
                 .foregroundStyle(.muted)
                 .font(.system(size: 13))
 
@@ -122,7 +126,7 @@ struct EditableProfileView: View {
 }
 
 private struct EditProfileTextFieldView: View {
-    var fieldTitle: String
+    var fieldTitle: LocalizedStringResource
     @Binding var text: String
 
     var body: some View {

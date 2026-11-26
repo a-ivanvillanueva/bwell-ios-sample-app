@@ -45,4 +45,15 @@ struct NavigationRouterTests {
         router.navigate(to: .healthGroups(.labs))
         #expect(router.path == [.healthGroups(.labs)])
     }
+
+    @Test func resetDoesNothingWhenAlreadyAtTheRoot() {
+        let router = NavigationRouter()
+        var announcements = 0
+        let subscription = router.objectWillChange.sink { announcements += 1 }
+
+        router.reset()
+
+        #expect(announcements == 0)
+        _ = subscription
+    }
 }

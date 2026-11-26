@@ -29,20 +29,24 @@ struct ManageConnectionsView: View {
                     .padding(.top, 4)
 
                 List {
-                    ForEach(viewModel.memberConnections, id: \.id) { connection in
-                        ConnectionListItem(
-                            connection: connection,
-                            onDelete: {
-                                Task {
-                                    await viewModel.deleteConnection(connectionId: connection.id)
+                    if viewModel.isLoading {
+                        ManageConnectionsSekeltonView()
+                    } else {
+                        ForEach(viewModel.memberConnections, id: \.id) { connection in
+                            ConnectionListItem(
+                                connection: connection,
+                                onDelete: {
+                                    Task {
+                                        await viewModel.deleteConnection(connectionId: connection.id)
+                                    }
+                                },
+                                onDisconnect: {
+                                    Task {
+                                        await viewModel.disconnectConnection(connectionId: connection.id)
+                                    }
                                 }
-                            },
-                            onDisconnect: {
-                                Task {
-                                    await viewModel.disconnectConnection(connectionId: connection.id)
-                                }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
                 .scrollContentBackground(.hidden)
@@ -157,3 +161,27 @@ private struct ConnectionListItem: View {
     }
 }
 
+// MARK: Skeleton View - Loading State
+private struct ManageConnectionsSekeltonView: View {
+    var body: some View {
+        Group {
+            SkeletonListItemView(hasIcon: true,
+                                 hasDescription: true,
+                                 titleFrame: (width: 170, height: 18),
+                                 descriptionFrame: (width: 120, height: 14))
+                .listItemIconAlignment(.center)
+
+            SkeletonListItemView(hasIcon: true,
+                                 hasDescription: true,
+                                 titleFrame: (width: 170, height: 18),
+                                 descriptionFrame: (width: 120, height: 14))
+                .listItemIconAlignment(.center)
+
+            SkeletonListItemView(hasIcon: true,
+                                 hasDescription: true,
+                                 titleFrame: (width: 170, height: 18),
+                                 descriptionFrame: (width: 120, height: 14))
+                .listItemIconAlignment(.center)
+        }
+    }
+}

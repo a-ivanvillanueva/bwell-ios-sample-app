@@ -19,10 +19,33 @@ struct HealthSummaryView: View {
             List {
                 ForEach(HealthCategory.allCases) { category in
                     NavigationLink(value: AppRoute.healthGroups(category)) {
-                        ListItemView(title: category.title,
-                                     icon: category.icon,
-                                     iconColor: category.iconColor, total: viewModel.value[category] ?? 0)
-                    }.navigationLinkIndicatorVisibility(.hidden)
+                        HStack(alignment: .center) {
+                            HStack(alignment: .firstTextBaseline) {
+                                Image(systemName: category.icon)
+                                    .padding(.all, 5)
+                                    .font(.system(size: 16))
+                                    .foregroundStyle(.white)
+                                    .background(category.iconColor)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+
+                                Text(String(localized: category.title))
+                                    .font(.system(size: 17, weight: .medium))
+                                    .foregroundStyle(.ink)
+
+                                Spacer()
+
+                                if viewModel.isLoading {
+                                    SkeletonView()
+                                        .frame(width: 22, height: 18)
+                                } else {
+                                    Text("\(viewModel.value[category] ?? 0)")
+                                        .font(.system(size: 17))
+                                        .foregroundStyle(.muted)
+                                }
+                            }
+                            Spacer()
+                        }
+                    }
                 }
             }
             .scrollContentBackground(.hidden)

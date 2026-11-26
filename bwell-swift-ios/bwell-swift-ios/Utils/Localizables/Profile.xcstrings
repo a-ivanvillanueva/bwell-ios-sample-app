@@ -4,13 +4,41 @@
     "Address" : {
       "extractionState" : "manual"
     },
+    "Address line one" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address Line 1"
+          }
+        }
+      }
+    },
+    "Address line two" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address Line 2"
+          }
+        }
+      }
+    },
     "Birthdate" : {
+      "extractionState" : "manual"
+    },
+    "City" : {
       "extractionState" : "manual"
     },
     "Contact" : {
       "extractionState" : "manual"
     },
     "Email" : {
+      "extractionState" : "manual"
+    },
+    "First name" : {
       "extractionState" : "manual"
     },
     "Gender" : {
@@ -22,11 +50,31 @@
     "Language" : {
       "extractionState" : "manual"
     },
+    "Last name" : {
+      "extractionState" : "manual"
+    },
+    "Member Profile" : {
+      "extractionState" : "manual"
+    },
     "Mobile" : {
       "extractionState" : "manual"
     },
     "Personal" : {
       "extractionState" : "manual"
+    },
+    "Postal Code" : {
+      "extractionState" : "manual"
+    },
+    "ProvinceState" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Province or State"
+          }
+        }
+      }
     },
     "Sign out" : {
       "extractionState" : "manual"

@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 
 struct ProfileView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @StateObject private var viewModel: ProfileViewModel
 
     @State private var text: String = ""
@@ -55,27 +56,33 @@ struct ProfileView: View {
                             }
                         }
                 } else {
-                    userProfile
-                        .scrollContentBackground(.hidden)
-                        .background(.canvas)
-                        .navigationTitle(Text("Profile"))
-                        .navigationBarTitleDisplayMode(.large)
-                        .padding(.top, 12)
-                        .padding(.horizontal, 16)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button {
-                                    isEditing = true
-                                } label: {
-                                    Text("Edit")
-                                        .font(.system(size: 17))
-                                        .foregroundStyle(.action)
-                                }
+                    Group {
+                        if viewModel.isLoading {
+                            SkeletonProfileView()
+                        } else {
+                            userProfile
+                        }
+                    }
+                    .scrollContentBackground(.hidden)
+                    .background(.canvas)
+                    .navigationTitle(Text("Profile"))
+                    .navigationBarTitleDisplayMode(.large)
+                    .padding(.top, 12)
+                    .padding(.horizontal, 16)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button {
+                                isEditing = true
+                            } label: {
+                                Text("Edit")
+                                    .font(.system(size: 17))
+                                    .foregroundStyle(.action)
                             }
                         }
-                        .task {
-                            await viewModel.getUserProfile()
-                        }
+                    }
+                    .task {
+                        await viewModel.getUserProfile()
+                    }
                 }
             }
         }
@@ -119,7 +126,7 @@ struct ProfileView: View {
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(.ink)
 
-                    Text("Member profile")
+                    Text(.Profile.memberProfile)
                         .font(.system(size: 15))
                         .foregroundStyle(.muted)
                 }
@@ -153,13 +160,17 @@ struct ProfileView: View {
             }
 
             Section("Address") {
-                Text("\(viewModel.addressLineOne), \(viewModel.addressLineTwo)")
+                Text("\(viewModel.addressLineOne) \(viewModel.addressLineTwo)")
+                    .multilineTextAlignment(.leading)
             }
 
             BWellButton(title: .Profile.signOut,
                         textColor: .alert,
                         buttonColor: .clear,
                         action: {
+
+                viewModel.signOut()
+                router.navigateToRoot()
                 Log.ui.debug("Sign out button pressed.")
             })
             .listRowInsets(EdgeInsets())

@@ -14,7 +14,6 @@ struct ListItemView: View {
     var description: LocalizedStringResource? = nil
     var icon: String
     var iconColor: Color
-    var total: Int? = nil
     var hideNavArrow: Bool = false
 
     init(title: LocalizedStringResource, icon: String, iconColor: Color, hideNavArrow: Bool = false) {
@@ -36,7 +35,6 @@ struct ListItemView: View {
         self.title = title
         self.icon = icon
         self.iconColor = iconColor
-        self.total = total
         self.hideNavArrow = hideNavArrow
     }
 
@@ -61,13 +59,6 @@ struct ListItemView: View {
                             .foregroundStyle(.muted)
                     }
                 }
-
-                if let total = total {
-                    Spacer()
-                    Text("\(total)")
-                        .font(.system(size: 17))
-                        .foregroundStyle(.muted)
-                }
             }
 
             Spacer()
@@ -80,8 +71,10 @@ struct ListItemView: View {
     }
 }
 
+
+
 // MARK: Icon Custom Alignment
-private struct ListItemIconAlignmentKey: EnvironmentKey {
+struct ListItemIconAlignmentKey: EnvironmentKey {
     static let defaultValue: VerticalAlignment = .center
 }
 
@@ -105,14 +98,24 @@ extension View {
             .ignoresSafeArea()
 
         List {
-            ListItemView(title: .Home.activityOneTitle,
-                         icon: "link", iconColor: .ink, total: 2)
-            .listItemIconAlignment(.firstTextBaseline)
+            Section {
+                ListItemView(title: .Home.activityOneTitle,
+                             icon: "link", iconColor: .ink)
+                .listItemIconAlignment(.firstTextBaseline)
 
-            ListItemView(title: .Connections.insurance,
-                         description: .Connections.insuranceSubtext,
-                         icon: "document", iconColor: .action)
-            .listItemIconAlignment(.top)
+                ListItemView(title: .Connections.insurance,
+                             description: .Connections.insuranceSubtext,
+                             icon: "document", iconColor: .action)
+                .listItemIconAlignment(.top)
+            }
+
+            Section("Loading List Items") {
+                SkeletonListItemView(hasIcon: true,
+                                     hasDescription: true,
+                                     titleFrame: (width: 170, height: 18),
+                                     descriptionFrame: (width: 120, height: 14))
+                    .listItemIconAlignment(.center)
+            }
         }
         .scrollDisabled(true)
         .scrollContentBackground(.hidden)

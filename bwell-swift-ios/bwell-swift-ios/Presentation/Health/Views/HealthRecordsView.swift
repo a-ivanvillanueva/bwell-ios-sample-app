@@ -28,7 +28,11 @@ struct HealthRecordsView: View {
             Color.canvas
                 .ignoresSafeArea()
             if viewModel.isLoading && viewModel.value.isEmpty {
-                ProgressView("Loading data...")
+                List {
+                    SkeletonListItemWitPill()
+                }
+                .scrollContentBackground(.hidden)
+                .background(.canvas)
             } else if let message = viewModel.errorMessage, viewModel.value.isEmpty {
                 Text(message)
                     .foregroundStyle(.secondary)
@@ -56,7 +60,9 @@ struct HealthRecordsView: View {
                                 .foregroundStyle(.muted)
                         }
                     }
-                }.scrollContentBackground(.hidden)
+                }
+                .scrollContentBackground(.hidden)
+                .background(.canvas)
             }
         }
         .navigationTitle(Text(String("\(group.name ?? "No name")")))
