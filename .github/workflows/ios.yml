@@ -26,4 +26,4 @@ jobs:
             -project bwell-swift-ios.xcodeproj \
             -scheme bwell-swift-ios \
             -destination 'platform=iOS Simulator,name=iPhone 16' \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=YES
